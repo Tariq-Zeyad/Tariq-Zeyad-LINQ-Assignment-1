@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # LINQ — Realistic LmsTrainingLab data (.NET 10)
 
 Pure **C#** console app (no EF, no SQL). Full LMS schema as classes + **large realistic Egyptian academy seed** for many different LINQ quizzes.
@@ -92,3 +93,7 @@ db.EnrollmentList
 ```
 
 Org: **SimulationEG**
+=======
+# Tariq-Zeyad-LINQ-Assignment-1
+Assignment repo for assignment/1-18 (LINQ Assignment 1)
+>>>>>>> origin/main
