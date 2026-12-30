@@ -1,99 +1,67 @@
-<<<<<<< HEAD
-# LINQ — Realistic LmsTrainingLab data (.NET 10)
+# LINQ Assignment 1
 
-Pure **C#** console app (no EF, no SQL). Full LMS schema as classes + **large realistic Egyptian academy seed** for many different LINQ quizzes.
+A C# project demonstrating practical applications of **Language Integrated Query (LINQ)** through a Learning Management System (LMS).
 
-## Repo
+## About
 
-https://github.com/SimulationEG/LINQ
+This repository contains a collection of LINQ exercises implemented using C#. The project works with a simulated LMS environment, allowing queries to interact with students, courses, sections, enrollments, invoices, and academic records.
 
-Starter (TODOs only — use this for assignments): https://github.com/SimulationEG/LINQ-Starter
+The main goal is to explore how LINQ can be used to retrieve, filter, organize, transform, and analyze data efficiently.
 
-## Open in Visual Studio (students)
+## Features
 
-1. Install **Visual Studio 2022 or 2026** with the **.NET desktop development** workload (and **.NET 10 SDK**).
-2. Clone:
+- **Filtering & Searching** – Retrieve records based on specific conditions.
+- **Sorting & Ordering** – Organize data using multiple sorting criteria.
+- **Projection** – Select and shape data into meaningful results.
+- **Grouping** – Group related records for analysis.
+- **Aggregation** – Calculate totals, averages, minimums, and maximums.
+- **Student Analytics** – Analyze academic performance and student status.
+- **Course Analytics** – Identify course performance and enrollment trends.
+- **Enrollment Management** – Work with sections, enrollments, and waitlists.
 
-```bash
-git clone https://github.com/SimulationEG/LINQ.git
-cd LINQ
-```
+## Technologies
 
-3. Double-click **`LmsLinq.sln`** (or **File → Open → Project/Solution** and select it).  
-   Visual Studio may prompt from **`.vsconfig`** to install any missing components — accept that.
-4. Press **F5** (or **Ctrl+F5**) to run. Edit LINQ in `LmsLinq/Program.cs`.
-
-You can also open the folder in VS (**File → Open → Folder**) and it will detect the solution.
-
-### CLI alternative
-
-```bash
-dotnet run --project LmsLinq -c Release
-```
-
-```csharp
-var db = LmsDb.CreateSeeded(seed: 42);
-// then query any *List below — navigations are wired after seed
-```
-
-## All exposed lists (`LmsDb`)
-
-| List | Approx rows (seed 42) |
+| Technology | Purpose |
 |---|---|
-| `DepartmentList` | 8 |
-| `ProgramList` | 24 |
-| `CourseList` | 128 (real course titles) |
-| `ProgramCourseList` | 384 |
-| `CoursePrerequisiteList` | 64 |
-| `UserList` | ~1.3k |
-| `RoleList` / `UserRoleList` | roles + links |
-| `StudentList` | **1200** |
-| `InstructorList` | **120** |
-| `ProgramMembershipList` | 1200 |
-| `AcademicTermList` | 6 |
-| `SectionList` | ~1.1k |
-| `SectionInstructorList` | ~1.5k |
-| `SectionMeetingSlotList` | ~1.1k |
-| `EnrollmentList` | **~32k** |
-| `CourseModuleList` / `LessonList` / resources | content tree |
-| `QuestionList` / `QuestionChoiceList` | rich banks |
-| `AssessmentsList` | **~15k** (many quiz variants) |
-| `AssessmentQuestionList` | ~99k |
-| `AssessmentAttemptList` | **~157k** |
-| `AttemptAnswerList` | **~1M** |
-| `AttendanceSessionList` / `AttendanceRecordList` | large |
-| `AnnouncementList` | ~2.6k |
-| `InvoiceList` / `InvoiceItemList` / `PaymentList` | EGP finance |
-| `AuditLogList` | 2500 |
-| `AssessmentTypeList` / `AttendanceStatusList` / `EnrollmentStatusList` / `PaymentMethodList` | refs |
+| C# | Programming language |
+| .NET | Application framework |
+| LINQ | Data querying and manipulation |
+| Visual Studio | Development environment |
 
-## Layout
+## Project Structure
 
-- `LmsLinq.sln` / `LmsLinq.slnx` — open this in Visual Studio  
-- `.vsconfig` — auto-prompts missing VS workloads  
-- `Models/{Academic,Identity,Delivery,...}/` — one class per file (38 entities)  
-- `Data/LmsDb.cs` — every `*List`  
-- `Data/LmsSeeder.cs` + `Data/Seed/LmsSeeder.*.cs` — partial seeder by area  
-- `Data/Seed/LmsSeeder.Navigations.cs` — wires EF-style navigations after seed  
-- `Program.cs` — sample LINQ demos  
+The solution is organized around:
 
-## Navigations (EF Core style)
+- `Models/` – LMS entities and data models.
+- `Data/` – Seeded sample data and database-related setup.
+- `Program.cs` – LINQ queries and assignment implementations.
 
-Every entity keeps its FK ids **and** has navigations (single item + lists) filled after seed:
+## Getting Started
 
-```csharp
-// Instead of join:
-db.EnrollmentList
-  .Where(e => e.FinalScore >= 90)
-  .Select(e => new {
-      e.Student.User.FirstName,
-      Course = e.Section.Course.Title,
-      Dept = e.Section.Course.Department.Name
-  });
-```
+### Prerequisites
 
-Org: **SimulationEG**
-=======
-# Tariq-Zeyad-LINQ-Assignment-1
-Assignment repo for assignment/1-18 (LINQ Assignment 1)
->>>>>>> origin/main
+- .NET SDK
+- Visual Studio or Visual Studio Code
+
+### Run the Project
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/Tariq-Zeyad/Tariq-Zeyad-LINQ-Assignment-1.git
+   ```
+
+2. Navigate to the project directory:
+
+   ```bash
+   cd Tariq-Zeyad-LINQ-Assignment-1
+   ```
+
+3. Open the solution in Visual Studio or run the project using the .NET CLI.
+
+## Repository
+
+**GitHub:** [Tariq-Zeyad-LINQ-Assignment-1](https://github.com/Tariq-Zeyad/Tariq-Zeyad-LINQ-Assignment-1)
+
+---
+
